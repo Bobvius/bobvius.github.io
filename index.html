@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louis | Embedded Systems & Electrical Engineering Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: var(--text-main);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 0 0 15px 0;
+            font-weight: 500;
+        }
+
+        .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .links a:hover {
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .project-tags {
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: #0c4a6e;
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .block {
+            background-color: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .block h4 {
+            margin: 0 0 10px 0;
+            color: var(--accent);
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Louis</h1>
+            <p>Electrical Engineering Student | Embedded Systems & Firmware</p>
+            <div class="links">
+                <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+                <a href="mailto:youremail@example.com">Email</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </header>
+
+        <section id="projects">
+            <h2>Featured Engineering Projects</h2>
+
+            <div class="project-card">
+                <h3>Computer Vision-Driven 5-Finger Bionic Interface</h3>
+                <div class="project-tags">
+                    <span class="tag">ESP32</span>
+                    <span class="tag">C++ / Arduino</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">I2C Bus</span>
+                    <span class="tag">MediaPipe AI</span>
+                </div>
+
+                <p>Designed and deployed a real-time, low-latency hardware-software interface that maps human hand kinematics onto a multi-channel robotic actuator array. The system captures 21 unique spatial landmarks from a standard webcam video feed, processes joint extensions in Python, and streams raw coordinate data over a serial pipe to an embedded microcontroller topology.</p>
+
+                <div class="grid-2">
+                    <div class="block">
+                        <h4>Hardware & Electrical Architecture</h4>
+                        <ul>
+                            <li><strong>Microcontroller:</strong> ESP32 executing dual-bus routing (UART data ingestion and I2C peripheral distribution).</li>
+                            <li><strong>Actuator Control:</strong> Monolithic PCA9685 12-bit hardware PWM driver offloading tight microsecond timing loops from the CPU.</li>
+                            <li><strong>Power Subsystem:</strong> Dual-rail isolation decoupling noisy 6V motor inductive inrush current from the clean 3.3V logic circuit. Integrated a <code>1000&mu;F</code> electrolytic capacitor to suppress transient voltage sags.</li>
+                        </ul>
+                    </div>
+
+                    <div class="block">
+                        <h4>Software & Firmware Engineering</h4>
+                        <ul>
+                            <li><strong>Signal Processing:</strong> Developed a discrete Exponential Moving Average (EMA) noise filter in Python to eliminate high-frequency jitter from the computer vision coordinate matrix, saving servo gear life.</li>
+                            <li><strong>Data Parsing:</strong> Engineered a robust C++ string tokenizer to decode fast, comma-separated packets (e.g., <code>90,180,0,45,120\n</code>) from the serial buffer stream.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="block" style="margin-top: 20px;">
+                    <h4>Next Milestone: Phase 2 Upgrades</h4>
+                    <ul>
+                        <li>Refactoring the firmware to completely drop external helper libraries, utilizing bare-metal register manipulation directly from the PCA9685 hardware memory map.</li>
+                        <li>Migrating the communications architecture from physical serial tethers to an asynchronous wireless UDP socket network stack over Wi-Fi.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
